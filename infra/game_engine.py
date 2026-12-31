@@ -4,6 +4,7 @@ import asyncio
 import json
 import random
 import logging
+import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
@@ -345,7 +346,9 @@ class MafiaGame:
             f"Player count ({len(player_names)}) must match role count ({len(role_distribution)})"
         
         # Set up game logger
-        self.game_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+        # Timestamp plus a random suffix: games created in the same second
+        # (e.g. parallel games in 04_batch_games.py) need separate log files.
+        self.game_id = f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
         self.logger = setup_game_logger(self.game_id)
         self.event_log = GameEventLog(self.game_id)
         
